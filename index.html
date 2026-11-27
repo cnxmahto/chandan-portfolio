@@ -4965,5 +4965,34 @@
         setTimeout(sweep, 900);
       })();
     </script>
-  </body>
+  <script>
+(function(){
+ var folderHash={'product-films':1,'academic-setup':1,'school-management':1,'staff-hr-management':1,'finance-management':1};
+ var tabHash={'mellisoft':'mellisoft','talking':'talking-head','motion':'motion','documentary':'documentary'};
+ var revTab={'mellisoft':'mellisoft','talking-head':'talking','motion':'motion','documentary':'documentary'};
+ var applying=false;
+ function setHash(h){ if(location.hash!==h){ history.pushState(null,'',h||location.pathname+location.search); } }
+ document.addEventListener('click',function(e){
+   if(applying) return;
+   var t=e.target.closest('[data-filter]');
+   if(t){ var f=t.getAttribute('data-filter'); setHash(f==='all'?'':'#'+(tabHash[f]||f)); return; }
+   var fo=e.target.closest('[data-sub]');
+   if(fo){ setHash('#'+fo.getAttribute('data-sub')); return; }
+   var back=e.target.closest('[data-back],.back-folders');
+   if(back){ setHash(''); }
+ },true);
+ function apply(){
+   var h=(location.hash||'').replace('#','');
+   if(!h) return;
+   applying=true;
+   try{
+     if(folderHash[h]){ var el=document.querySelector('[data-sub="'+h+'"]'); if(el){ el.click(); } }
+     else if(revTab[h]){ var tb=document.querySelector('[data-filter="'+revTab[h]+'"]'); if(tb){ tb.click(); } }
+   }finally{ applying=false; }
+ }
+ window.addEventListener('hashchange',apply);
+ window.addEventListener('popstate',apply);
+ window.addEventListener('load',function(){ setTimeout(apply,300); });
+})();
+</script></body>
 </html>
