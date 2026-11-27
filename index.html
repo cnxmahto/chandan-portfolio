@@ -2181,7 +2181,16 @@
       }
 
     </style>
-  <style>.vcard.reel video:fullscreen,.vcard.reel video:-webkit-full-screen{object-fit:contain!important;background:#000!important}.vcard.reel .media:fullscreen,.vcard.reel .media:-webkit-full-screen{background:#000!important;display:flex;align-items:center;justify-content:center}.vcard.reel .media:fullscreen video,.vcard.reel .media:-webkit-full-screen video{object-fit:contain!important;max-height:100%!important}</style></head>
+  <style>.vcard.reel video:fullscreen,.vcard.reel video:-webkit-full-screen{object-fit:contain!important;background:#000!important}.vcard.reel .media:fullscreen,.vcard.reel .media:-webkit-full-screen{background:#000!important;display:flex;align-items:center;justify-content:center}.vcard.reel .media:fullscreen video,.vcard.reel .media:-webkit-full-screen video{object-fit:contain!important;max-height:100%!important}</style><style>
+.folder-row .folder-head{height:88px}
+@media (max-width:480px){.folder-row .folder-head{height:78px}}
+@media (max-width:900px){
+ .hero-flip{transform:none!important}
+ .hero-flip .face,.hero-face,.flip-face{backface-visibility:visible!important}
+}
+.bulb-cord,.bulb-wire,.cord{animation:cordSway 3.2s ease-in-out infinite;transform-origin:top center}
+@keyframes cordSway{0%,100%{transform:rotate(0deg)}25%{transform:rotate(1.2deg)}75%{transform:rotate(-1.2deg)}}
+</style></head>
   <body>
     <!-- Video-editing themed page background: grid, timeline tracks with
          clips, edge film strips, waveform and a slow playhead sweep.
