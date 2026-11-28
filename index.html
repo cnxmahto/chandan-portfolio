@@ -2190,6 +2190,12 @@
 }
 .bulb-cord,.bulb-wire,.cord{animation:cordSway 3.2s ease-in-out infinite;transform-origin:top center}
 @keyframes cordSway{0%,100%{transform:rotate(0deg)}25%{transform:rotate(1.2deg)}75%{transform:rotate(-1.2deg)}}
+</style><style>
+.folder-row{align-items:stretch!important}
+.folder-row>*{height:100%!important}
+.folder-row .folder-head{height:88px!important;display:grid!important;grid-template-rows:1fr auto!important}
+@media (max-width:480px){.folder-row .folder-head{height:78px!important}}
+.folder-row .folder-box,.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
 </style></head>
   <body>
     <!-- Video-editing themed page background: grid, timeline tracks with
