@@ -2200,6 +2200,12 @@
 .folder-row .folder-head{height:88px!important;display:grid!important;grid-template-rows:1fr auto!important}
 @media (max-width:480px){.folder-row .folder-head{height:78px!important}}
 .folder-row .folder-box,.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
+@media (max-width:900px){
+ .folder-row .folder-head{height:auto!important;min-height:0!important;grid-template-rows:auto auto!important;align-items:start!important}
+ .folder-row .folder-title p{min-height:0!important}
+ .folder-row .uv-memo-viewport{align-self:start!important}
+ .folder-row .folder .featured{margin-top:4px}
+}
 </style></head>
   <body>
     <!-- Video-editing themed page background: grid, timeline tracks with
