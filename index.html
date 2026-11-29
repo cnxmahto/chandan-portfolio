@@ -522,8 +522,9 @@
       }
       /* chip row: category chip on the left, this card's YouTube link
          button pushed into the empty space on the right of the row */
-      .chip-row{display:flex;align-items:center;gap:10px;}
-      .chip-row .cat-chip{min-width:0;}
+      .chip-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;}
+      .chip-row .cat-chip{min-width:0;white-space:nowrap;}
+      .vcard .chip-row .cat-chip{font-size:.6rem;letter-spacing:.7px;padding:6px 8px;}
       .yt-btn{
         margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;
         font-family:"Archivo",sans-serif;font-weight:700;font-size:.74rem;line-height:1;
@@ -557,7 +558,8 @@
          portrait frame (9/16, or 3/4 where noted) instead of the 16/9
          film frame used by the landscape cards */
       .vcard.reel .media video{aspect-ratio:9/16;object-fit:cover;}
-      .vcard.reel.ar34 .media video{aspect-ratio:3/4;}
+      .vcard.reel.ar34 .media{aspect-ratio:9/16;display:flex;align-items:center;background:#000;}
+      .vcard.reel.ar34 .media video{aspect-ratio:3/4;object-fit:contain;}
 
       /* All work view only: the talking-head reel cards sit smaller —
          narrower and centred in their grid cells, with a slightly
@@ -1568,6 +1570,8 @@
         pointer-events:auto;align-self:auto;flex:none;
         height:84px;min-height:84px;margin:0 118px 0 0;
       }
+      .bulb-assembly{transition:scale .3s ease;}
+      body.bulb-compact .bulb-assembly{scale:.78;}
       @media (max-width:420px){ .bulb-dock .bulb-toggle{margin-right:12px;} }
 
       /* ---------- custom controls for the local films ----------
@@ -2182,8 +2186,6 @@
 
     </style>
   <style>.vcard.reel video:fullscreen,.vcard.reel video:-webkit-full-screen{object-fit:contain!important;background:#000!important}.vcard.reel .media:fullscreen,.vcard.reel .media:-webkit-full-screen{background:#000!important;display:flex;align-items:center;justify-content:center}.vcard.reel .media:fullscreen video,.vcard.reel .media:-webkit-full-screen video{object-fit:contain!important;max-height:100%!important}</style><style>
-.folder-row .folder-head{height:88px}
-@media (max-width:480px){.folder-row .folder-head{height:78px}}
 @media (max-width:900px){
  .portrait .arch{perspective:1200px;-webkit-perspective:1200px}
  .hero-flip{transform:rotateY(0deg);-webkit-transform:rotateY(0deg);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,.7,.25,1);will-change:transform}
@@ -2195,15 +2197,18 @@
 .bulb-cord,.bulb-wire,.cord{animation:cordSway 3.2s ease-in-out infinite;transform-origin:top center}
 @keyframes cordSway{0%,100%{transform:rotate(0deg)}25%{transform:rotate(1.2deg)}75%{transform:rotate(-1.2deg)}}
 </style><style>
-.folder-row{align-items:stretch!important}
-.folder-row>*{height:100%!important}
-.folder-row .folder-head{height:88px!important;display:grid!important;grid-template-rows:1fr auto!important}
-@media (max-width:480px){.folder-row .folder-head{height:78px!important}}
-.folder-row .folder-box,.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
+.folder-row{align-items:stretch}
+.folder-row>*{height:100%}
+.folder-row .folder-head{height:auto;min-height:88px;display:grid;grid-template-rows:auto auto}
+.folder-row .folder .featured{margin-bottom:0}
+.folder-row .folder.open .folder-head{display:flex;height:auto;min-height:0}
+.folder-row .folder-box,.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-title h4,.folder-row .folder-title p,.folder-row .folder-head .scount,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
 @media (max-width:900px){
- .folder-row .folder-head{height:auto!important;min-height:0!important;grid-template-rows:auto auto!important;align-items:start!important}
- .folder-row .folder-title p{min-height:0!important}
- .folder-row .uv-memo-viewport{align-self:start!important}
+ .folder-row{grid-auto-rows:auto}
+ .folder-row>*{height:auto}
+ .folder-row .folder-head{min-height:0;grid-template-rows:auto auto;align-items:start}
+ .folder-row .folder-title p{min-height:0}
+ .folder-row .uv-memo-viewport{align-self:start}
  .folder-row .folder .featured{margin-top:4px}
 }
 </style></head>
@@ -3854,6 +3859,7 @@
           var y = window.pageYOffset || doc.scrollTop || 0;
           progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
           if (header) header.classList.toggle("scrolled", y > 8);
+          document.body.classList.toggle("bulb-compact", y > 240);
         }
         window.addEventListener("scroll", function () {
           if (!scrollTick) { scrollTick = true; requestAnimationFrame(paintScroll); }
