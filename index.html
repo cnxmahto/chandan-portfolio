@@ -4162,8 +4162,10 @@
           y: 20, opacity: 0, duration: .65, ease: EASE, stagger: .1,
           scrollTrigger: { trigger: ".rate-row", start: "top 90%", toggleActions: "restart none restart reverse" }
         });
+        /* folder boxes fade only — no y offset: a transform here left the
+           first box sitting lower than the row on fresh load */
         gsap.from(".folder-row .folder", {
-          y: 30, opacity: 0, duration: .75, ease: EASE, stagger: .12,
+          opacity: 0, duration: .75, ease: EASE, stagger: .12, clearProps: "opacity",
           scrollTrigger: { trigger: ".folder-row", start: "top 88%", toggleActions: "restart none restart reverse" }
         });
 
@@ -4523,9 +4525,9 @@
                 var boxes = gsap.utils.toArray(document.querySelectorAll(".folder-row .folder"));
                 if (boxes.length) {
                   gsap.fromTo(boxes,
-                    { y: 26, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.7, ease: EASE, stagger: 0.11,
-                      overwrite: "auto", clearProps: "transform,opacity" });
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.7, ease: EASE, stagger: 0.11,
+                      overwrite: "auto", clearProps: "opacity" });
                 }
                 playCards(gsap.utils.toArray(document.querySelectorAll(".folder-row .featured")), 0.1);
               }
