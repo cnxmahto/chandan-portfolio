@@ -2202,7 +2202,8 @@
 .folder-row>*{height:100%!important}
 .folder-row .folder-head{height:88px!important;display:grid!important;grid-template-rows:1fr auto!important}
 @media (max-width:480px){.folder-row .folder-head{height:78px!important}}
-.folder-row .folder-box,.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
+.folder-row .folder:not(:hover),.folder-row .folder-head,.folder-row .folder-title,.folder-row .folder-chip,.folder-row .preview-card{transform:none!important}
+.folder-row .folder{margin-top:0!important}
 @media (max-width:900px){
  .folder-row .folder-head{height:auto!important;min-height:0!important;grid-template-rows:auto auto!important;align-items:start!important}
  .folder-row .folder-title p{min-height:0!important}
